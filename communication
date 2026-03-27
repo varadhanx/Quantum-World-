@@ -1,0 +1,42 @@
+import random
+from qiskit import QuantumCircuit, Aer, execute
+
+simulator = Aer.get_backend('qasm_simulator')
+
+def create_qubit(bit, basis):
+    qc = QuantumCircuit(1, 1)
+    
+    if bit == 1:
+        qc.x(0)
+    if basis == 1:
+        qc.h(0)
+        
+    return qc
+
+def measure_qubit(qc, basis):
+    if basis == 1:
+        qc.h(0)
+    qc.measure(0, 0)
+    
+    result = execute(qc, simulator, shots=1).result()
+    counts = result.get_counts()
+    
+    return int(list(counts.keys())[0])
+
+# Random bits and bases
+alice_bits = [random.randint(0,1) for _ in range(5)]
+alice_bases = [random.randint(0,1) for _ in range(5)]
+bob_bases = [random.randint(0,1) for _ in range(5)]
+
+print("Alice bits: ", alice_bits)
+print("Alice bases:", alice_bases)
+print("Bob bases:  ", bob_bases)
+
+# Transmission
+results = []
+for i in range(5):
+    qc = create_qubit(alice_bits[i], alice_bases[i])
+    result = measure_qubit(qc, bob_bases[i])
+    results.append(result)
+
+print("Bob results:", results)
