@@ -1,0 +1,21 @@
+from qiskit import QuantumCircuit, Aer, execute
+
+simulator = Aer.get_backend('qasm_simulator')
+
+bit = int(input("Enter bit (0 or 1): "))
+apply_h = input("Apply superposition? (y/n): ")
+
+qc = QuantumCircuit(1,1)
+
+if bit == 1:
+    qc.x(0)
+
+if apply_h.lower() == 'y':
+    qc.h(0)
+
+qc.measure(0,0)
+
+result = execute(qc, simulator, shots=100).result()
+counts = result.get_counts()
+
+print("Result:", counts)
