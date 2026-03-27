@@ -1,0 +1,18 @@
+from qiskit import QuantumCircuit
+from qiskit.visualization import plot_bloch_multivector
+from qiskit.quantum_info import Statevector
+import matplotlib.pyplot as plt
+
+# Create circuit
+qc = QuantumCircuit(1)
+
+# Apply gates
+qc.h(0)   # superposition
+qc.z(0)   # phase change
+
+# Get statevector
+state = Statevector.from_instruction(qc)
+
+# Plot Bloch sphere
+plot_bloch_multivector(state)
+plt.show()
